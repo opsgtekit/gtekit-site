@@ -129,6 +129,42 @@
       color: var(--text-muted);
     }
 
+    .nav-links {
+      margin-left: auto;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      flex-shrink: 0;
+    }
+
+    .lang-switch button {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 0.32rem 0.62rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-switch button[aria-pressed="true"] {
+      background: rgba(var(--accent-rgb), 0.16);
+      color: var(--accent);
+    }
+
+    .lang-switch button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
     .nav-links a {
       position: relative;
       padding-bottom: 2px;
@@ -344,9 +380,9 @@
     }
 
     .kpi-card {
-      flex: 1 1 120px;
+      flex: 1 1 160px;
       min-width: 0;
-      padding: 0.8rem 0.9rem;
+      padding: 0.8rem 0.9rem 2rem;
       border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.06);
       background: rgba(3, 6, 18, 0.9);
@@ -391,8 +427,8 @@
       border: 1px dashed rgba(255, 255, 255, 0.27);
       background: radial-gradient(circle at center, #070b13, #020308);
       display: grid;
-      grid-template-columns: 1.5fr 1fr 1.1fr;
-      gap: 0.6rem;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
       font-size: 0.8rem;
       color: var(--text-muted);
       position: relative;
@@ -409,10 +445,16 @@
 
     .diagram-col ul {
       list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.5rem;
     }
 
     .diagram-col li {
-      margin-bottom: 0.2rem;
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.02);
     }
 
     .diagram-tag {
@@ -808,6 +850,10 @@
             Contact us <span>↗</span>
           </a>
         </nav>
+        <div class="lang-switch" role="group" aria-label="Language / Idioma">
+          <button type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        </div>
       </div>
     </header>
 
@@ -1128,10 +1174,170 @@
     document.getElementById("contactForm").addEventListener("submit", function (e) {
       e.preventDefault();
       var f = e.target;
-      var subject = "IT review request from " + f.name.value;
-      var body = "Name: " + f.name.value + "\nEmail: " + f.email.value + "\n\n" + f.message.value;
+      var es = window.gtekLang === "es";
+      var subject = (es ? "Solicitud de revisión de TI de " : "IT review request from ") + f.name.value;
+      var body = (es ? "Nombre: " : "Name: ") + f.name.value + (es ? "\nCorreo: " : "\nEmail: ") + f.email.value + "\n\n" + f.message.value;
       window.location.href = "mailto:ops@gtekit.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
     });
+  </script>
+  <script>
+    (function () {
+      var ES = {
+        "IT Services & Consulting": "Servicios y consultoría de TI",
+        "Services": "Servicios",
+        "Who we help": "A quién ayudamos",
+        "Why GTek IT": "Por qué GTek IT",
+        "Contact": "Contacto",
+        "Contact us": "Contáctenos",
+        "IT services, consulting & dev": "Servicios de TI, consultoría y desarrollo",
+        "Technology and software for": "Tecnología y software para",
+        "businesses that can’t afford downtime.": "empresas que no pueden darse el lujo de detenerse.",
+        "GTek IT designs, secures, and supports the systems your business runs on: cloud and networks, security, and custom tools that keep working when you need them most.": "GTek IT diseña, protege y da soporte a los sistemas con los que funciona su empresa: nube y redes, seguridad y herramientas a la medida que siguen funcionando cuando más las necesita.",
+        "Infrastructure & cloud": "Infraestructura y nube",
+        "IT consulting & security": "Consultoría de TI y seguridad",
+        "Custom dev & automation": "Desarrollo a la medida y automatización",
+        "Schedule an IT review": "Agende una revisión de TI",
+        "View services": "Ver servicios",
+        "Typical clients:": "Clientes típicos:",
+        "small businesses, independent professionals, and startups that rely on dependable technology.": "pequeñas empresas, profesionales independientes y startups que dependen de una tecnología confiable.",
+        "Response Target": "Tiempo de respuesta",
+        "Same day": "El mismo día",
+        "For active support requests.": "Para solicitudes de soporte activas.",
+        "Support": "Soporte",
+        "Engagements": "Proyectos",
+        "Fixed scope": "Alcance fijo",
+        "Defined deliverables up front.": "Entregables definidos desde el inicio.",
+        "Clear": "Claro",
+        "IT Stack Blueprint": "Plano de infraestructura de TI",
+        "Infrastructure": "Infraestructura",
+        "Cloud & on-prem servers": "Servidores en la nube y locales",
+        "Networks, DNS & domains": "Redes, DNS y dominios",
+        "Backups & failover": "Respaldos y continuidad",
+        "Security": "Seguridad",
+        "Identity & access control": "Identidad y control de acceso",
+        "Hardened configs": "Configuraciones reforzadas",
+        "Monitoring & logs": "Monitoreo y registros",
+        "Apps": "Aplicaciones",
+        "Custom tools & dashboards": "Herramientas y paneles a la medida",
+        "Workflow automation": "Automatización de procesos",
+        "API integrations": "Integraciones de API",
+        "What we actually do": "Lo que realmente hacemos",
+        "A focused set of IT services and custom development. No generic “digital transformation” fluff — just the pieces that keep your business running.": "Un conjunto enfocado de servicios de TI y desarrollo a la medida. Nada de discursos genéricos de “transformación digital”: solo lo que mantiene su empresa funcionando.",
+        "Consulting & security": "Consultoría y seguridad",
+        "01 — Infrastructure & Cloud": "01 — Infraestructura y nube",
+        "Design & build systems that stay up": "Diseñamos y construimos sistemas que no se caen",
+        "From a single office to a distributed team: infrastructure sized to how your business actually works.": "Desde una sola oficina hasta un equipo distribuido: infraestructura a la medida de cómo funciona realmente su empresa.",
+        "Cloud, on-prem & hybrid setups": "Entornos en la nube, locales e híbridos",
+        "Networks, DNS, and domains": "Redes, DNS y dominios",
+        "Backups, redundancy, and failover": "Respaldos, redundancia y continuidad",
+        "02 — Consulting & Hardening": "02 — Consultoría y protección",
+        "Find the weak links before they break": "Encuentre los puntos débiles antes de que fallen",
+        "Review your current setup and lock down the gaps that lead to outages, data loss, or breaches.": "Revisamos su configuración actual y cerramos las brechas que causan caídas, pérdida de datos o filtraciones.",
+        "IT and security reviews": "Revisiones de TI y seguridad",
+        "Hardening of access, keys, and config": "Protección de accesos, claves y configuraciones",
+        "Runbooks for “this just broke” moments": "Guías de acción para cuando “algo se acaba de romper”",
+        "03 — Development & Tools": "03 — Desarrollo y herramientas",
+        "Custom software that matches your workflow": "Software a la medida de su forma de trabajar",
+        "Build the glue: dashboards, automations, and tools that sit on top of your systems and actually get used.": "Construimos lo que une todo: paneles, automatizaciones y herramientas que funcionan sobre sus sistemas y que realmente se usan.",
+        "Internal dashboards & control panels": "Paneles internos y de control",
+        "Automation around recurring tasks": "Automatización de tareas recurrentes",
+        "Integrations with APIs, platforms, and data": "Integraciones con APIs, plataformas y datos",
+        "Engagement model": "Modelo de trabajo",
+        "Hands-on infra + dev, not slideware": "Infraestructura y desarrollo prácticos, no presentaciones",
+        "Focus": "Enfoque",
+        "Small teams & independent operators": "Equipos pequeños y profesionales independientes",
+        "Outcome": "Resultado",
+        "Fewer outages, less manual work": "Menos caídas, menos trabajo manual",
+        "Who this is for": "Para quién es",
+        "Teams without a full-time IT department that still need professional-grade systems: predictable, secure, and under control.": "Equipos sin un departamento de TI de tiempo completo que aun así necesitan sistemas de nivel profesional: predecibles, seguros y bajo control.",
+        "Typical clients": "Clientes típicos",
+        "Small businesses that need reliable IT without an in-house team.": "Pequeñas empresas que necesitan TI confiable sin un equipo interno.",
+        "Independent professionals and consultants running lean.": "Profesionales independientes y consultores que operan con recursos ajustados.",
+        "Startups that need infrastructure that scales as they grow.": "Startups que necesitan infraestructura que crezca con ellas.",
+        "Growing teams moving from ad-hoc setups to managed systems.": "Equipos en crecimiento que pasan de soluciones improvisadas a sistemas administrados.",
+        "Signals you need GTek IT": "Señales de que necesita GTek IT",
+        "Reality check on your current setup": "Diagnóstico rápido de su configuración actual",
+        "Reliability": "Confiabilidad",
+        "Systems slow down or fail at the worst time": "Los sistemas se vuelven lentos o fallan en el peor momento",
+        "Ownership": "Responsabilidad",
+        "Nobody knows how things are set up": "Nadie sabe cómo está configurado todo",
+        "Shared passwords and no tested backups": "Contraseñas compartidas y respaldos sin probar",
+        "Workflows": "Procesos",
+        "Manual steps and fragile one-off scripts": "Pasos manuales y scripts improvisados y frágiles",
+        "Why GTek IT?": "¿Por qué GTek IT?",
+        "Because we build around how your business actually runs, not around selling you more tools.": "Porque trabajamos según cómo funciona realmente su empresa, no para venderle más herramientas.",
+        "Practical first": "Primero lo práctico",
+        "Your operations drive the design": "Sus operaciones guían el diseño",
+        "Business hours, peak periods, the tools your team already uses — the real world of how you work is the input to the architecture.": "Horarios de trabajo, temporadas de mayor actividad, las herramientas que su equipo ya usa: la forma real en que usted trabaja es la base de la arquitectura.",
+        "Infra + dev under one roof": "Infraestructura y desarrollo en un solo lugar",
+        "One place for systems and software": "Un solo equipo para sistemas y software",
+        "The same team that designs your infrastructure can ship the tools on top of it, so nothing gets lost between “IT” and “dev.”": "El mismo equipo que diseña su infraestructura puede crear las herramientas que funcionan sobre ella, para que nada se pierda entre “TI” y “desarrollo”.",
+        "Clear scope": "Alcance claro",
+        "Defined work, measurable outcomes": "Trabajo definido, resultados medibles",
+        "Fixed scopes where possible, clear milestones otherwise. You know what we’re touching and how we’ll measure it.": "Alcance fijo cuando es posible y, si no, hitos claros. Usted sabe en qué estamos trabajando y cómo lo vamos a medir.",
+        "Start with a 30-minute IT review": "Comience con una revisión de TI de 30 minutos",
+        "We walk through your current setup, pain points, and constraints — infrastructure, tools, and workflows — and outline what a more reliable, secure setup looks like for your business.": "Revisamos su configuración actual, sus problemas y limitaciones (infraestructura, herramientas y procesos) y le presentamos cómo sería una configuración más confiable y segura para su empresa.",
+        "Remote call with screenshare. If you have diagrams, screenshots, or existing docs, send them ahead of time.": "Llamada remota con pantalla compartida. Si tiene diagramas, capturas de pantalla o documentación, envíelos con anticipación.",
+        "Name": "Nombre",
+        "Email": "Correo electrónico",
+        "Setup & issues": "Configuración y problemas",
+        "Email GTek IT": "Escribir a GTek IT",
+        "Or email directly:": "O escriba directamente a:",
+        "GTek IT, operated by GTEK ASSET, INC. All rights reserved.": "GTek IT, operado por GTEK ASSET, INC. Todos los derechos reservados.",
+        "Back to top": "Volver arriba"
+      };
+      var ES_PH = {
+        "Your name": "Su nombre",
+        "you@company.com": "usted@empresa.com",
+        "Systems, tools, and what keeps breaking or slowing you down.": "Sistemas, herramientas y lo que sigue fallando o le hace perder tiempo."
+      };
+      var ES_TITLE = "GTek IT – Servicios de TI, consultoría y desarrollo";
+      var ES_DESC = "GTek IT diseña, protege y da soporte a infraestructura de TI y crea software a la medida para pequeñas empresas, profesionales independientes y equipos en crecimiento.";
+
+      var norm = function (s) { return s.replace(/\s+/g, " ").trim(); };
+      var nodes = [];
+      var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      var n;
+      while ((n = walker.nextNode())) {
+        if (n.parentElement.closest("script,style")) continue;
+        var key = norm(n.nodeValue);
+        if (ES[key]) nodes.push({ node: n, en: n.nodeValue, es: n.nodeValue.replace(/\S[\s\S]*\S|\S/, ES[key]) });
+      }
+      var fields = Array.prototype.slice.call(document.querySelectorAll("[placeholder]")).map(function (el) {
+        return { el: el, en: el.placeholder, es: ES_PH[el.placeholder] || el.placeholder };
+      });
+      var meta = document.querySelector('meta[name="description"]');
+      var EN_TITLE = document.title;
+      var EN_DESC = meta ? meta.content : "";
+
+      window.gtekLang = "en";
+      function setLang(lang) {
+        var es = lang === "es";
+        nodes.forEach(function (x) { x.node.nodeValue = es ? x.es : x.en; });
+        fields.forEach(function (x) { x.el.placeholder = es ? x.es : x.en; });
+        document.title = es ? ES_TITLE : EN_TITLE;
+        if (meta) meta.content = es ? ES_DESC : EN_DESC;
+        document.documentElement.lang = es ? "es" : "en";
+        document.querySelectorAll(".lang-switch button").forEach(function (b) {
+          b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
+        });
+        window.gtekLang = lang;
+        try { localStorage.setItem("gtek-lang", lang); } catch (e) {}
+      }
+
+      document.querySelectorAll(".lang-switch button").forEach(function (b) {
+        b.addEventListener("click", function () { setLang(b.dataset.lang); });
+      });
+
+      var start = "en";
+      var fromUrl = new URLSearchParams(location.search).get("lang");
+      var saved = null;
+      try { saved = localStorage.getItem("gtek-lang"); } catch (e) {}
+      if (fromUrl === "es" || fromUrl === "en") start = fromUrl;
+      else if (saved === "es" || saved === "en") start = saved;
+      else if ((navigator.language || "").toLowerCase().indexOf("es") === 0) start = "es";
+      setLang(start);
+    })();
   </script>
 </body>
 </html>
