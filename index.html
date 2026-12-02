@@ -57,16 +57,28 @@
 
     header {
       border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-      backdrop-filter: blur(14px);
-      background: linear-gradient(
-        to bottom,
-        rgba(5, 7, 11, 0.9),
-        rgba(5, 7, 11, 0.75),
-        transparent
-      );
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      backdrop-filter: blur(16px) saturate(160%);
+      background: rgba(6, 7, 14, 0.55);
       position: sticky;
       top: 0;
       z-index: 50;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    header.scrolled {
+      background: rgba(8, 9, 18, 0.72);
+      border-bottom-color: rgba(var(--accent-rgb), 0.22);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    header .nav {
+      transition: padding 0.3s ease;
+    }
+
+    header.scrolled .nav {
+      padding-top: 0.6rem;
+      padding-bottom: 0.6rem;
     }
 
     .nav {
@@ -980,6 +992,150 @@
         grid-column: auto;
       }
     }
+    /* Hero network animation */
+    .netmap {
+      margin-top: 0.6rem;
+      padding: 2.1rem 0.5rem 0.4rem;
+      border-radius: 14px;
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      background: radial-gradient(circle at center, rgba(var(--accent-rgb), 0.1), #020308 70%);
+      position: relative;
+    }
+
+    .netmap-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .net-link {
+      fill: none;
+      stroke: rgba(var(--accent-rgb), 0.45);
+      stroke-width: 1.4;
+    }
+
+    .net-link.faint {
+      stroke: rgba(var(--accent-rgb), 0.18);
+      stroke-dasharray: 3 5;
+    }
+
+    .net-pulse {
+      fill: var(--accent-2);
+      filter: drop-shadow(0 0 4px rgba(var(--accent-rgb), 0.9));
+    }
+
+    .net-node > circle {
+      fill: #0b0d1a;
+      stroke: rgba(var(--accent-rgb), 0.7);
+      stroke-width: 1.5;
+    }
+
+    .net-node path,
+    .net-node rect,
+    .net-node ellipse {
+      fill: none;
+      stroke: var(--accent-2);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .netmap-svg text {
+      paint-order: stroke;
+      stroke: #05060c;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+      fill: var(--text-muted);
+      font-size: 11px;
+      text-anchor: middle;
+      letter-spacing: 0.02em;
+    }
+
+    .net-hub text {
+      fill: #f5f7fb;
+      font-weight: 600;
+    }
+
+    .hub-core {
+      fill: #ffffff;
+      filter: drop-shadow(0 0 14px rgba(var(--accent-rgb), 0.7));
+    }
+
+    .hub-ring {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1.5;
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: hub-ring 2.8s ease-out infinite;
+    }
+
+    @keyframes hub-ring {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+
+    /* Scroll reveal and card glow */
+    .js-reveal .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .js-reveal .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .card,
+    .panel {
+      position: relative;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .card::after,
+    .panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        280px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(var(--accent-rgb), 0.16),
+        transparent 60%
+      );
+    }
+
+    .card:hover,
+    .panel:hover {
+      border-color: rgba(var(--accent-rgb), 0.45);
+    }
+
+    .card:hover::after,
+    .panel:hover::after {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hub-ring {
+        animation: none;
+        opacity: 0;
+      }
+
+      .net-pulse {
+        display: none;
+      }
+
+      .js-reveal .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -1068,32 +1224,22 @@
               </div>
             </div>
 
-            <div class="diagram">
-              <div class="diagram-tag">IT Stack Blueprint</div>
-              <div class="diagram-col">
-                <h4>Infrastructure</h4>
-                <ul>
-                  <li>Cloud &amp; on-prem servers</li>
-                  <li>Networks, DNS &amp; domains</li>
-                  <li>Backups &amp; failover</li>
-                </ul>
-              </div>
-              <div class="diagram-col">
-                <h4>Security</h4>
-                <ul>
-                  <li>Identity &amp; access control</li>
-                  <li>Hardened configs</li>
-                  <li>Monitoring &amp; logs</li>
-                </ul>
-              </div>
-              <div class="diagram-col">
-                <h4>Apps</h4>
-                <ul>
-                  <li>Custom tools &amp; dashboards</li>
-                  <li>Workflow automation</li>
-                  <li>API integrations</li>
-                </ul>
-              </div>
+            <div class="netmap">
+              <div class="diagram-tag">Connected &amp; protected</div>
+              <svg class="netmap-svg" viewBox="0 0 360 250" role="img" aria-label="Network of cloud, servers, network, security, backups and devices connected to your business">
+                <g class="net-links">
+                  <path class="net-link faint" d="M62,48 L298,48" /><path class="net-link faint" d="M44,140 L96,212" /><path class="net-link faint" d="M316,140 L264,212" />
+                  <path id="link-cloud" class="net-link" d="M180,118 L62,48" /><path id="link-servers" class="net-link" d="M180,118 L298,48" /><path id="link-network" class="net-link" d="M180,118 L44,140" /><path id="link-security" class="net-link" d="M180,118 L316,140" /><path id="link-backups" class="net-link" d="M180,118 L96,212" /><path id="link-devices" class="net-link" d="M180,118 L264,212" />
+                </g>
+                <g class="net-pulses"><circle class="net-pulse" r="3"><animateMotion dur="2.60s" begin="0s" repeatCount="indefinite"><mpath href="#link-cloud" /></animateMotion></circle><circle class="net-pulse" r="3"><animateMotion dur="2.95s" begin="-0.46s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#link-servers" /></animateMotion></circle><circle class="net-pulse" r="3"><animateMotion dur="3.30s" begin="-0.91s" repeatCount="indefinite"><mpath href="#link-network" /></animateMotion></circle><circle class="net-pulse" r="3"><animateMotion dur="3.65s" begin="-1.36s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#link-security" /></animateMotion></circle><circle class="net-pulse" r="3"><animateMotion dur="4.00s" begin="-1.81s" repeatCount="indefinite"><mpath href="#link-backups" /></animateMotion></circle><circle class="net-pulse" r="3"><animateMotion dur="4.35s" begin="-2.26s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#link-devices" /></animateMotion></circle></g>
+                <g class="net-nodes"><g class="net-node" transform="translate(62 48)"><circle r="17" /><g transform="translate(-8.4 -8.4) scale(0.7)"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 11 3.5 3.5 0 0 0 7 18z"/></g><text y="31">Cloud</text></g><g class="net-node" transform="translate(298 48)"><circle r="17" /><g transform="translate(-8.4 -8.4) scale(0.7)"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></g><text y="31">Servers</text></g><g class="net-node" transform="translate(44 140)"><circle r="17" /><g transform="translate(-8.4 -8.4) scale(0.7)"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.8 16a5 5 0 0 1 6.4 0M12 19.5h.01"/></g><text y="31">Network</text></g><g class="net-node" transform="translate(316 140)"><circle r="17" /><g transform="translate(-8.4 -8.4) scale(0.7)"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></g><text y="31">Security</text></g><g class="net-node" transform="translate(96 212)"><circle r="17" /><g transform="translate(-8.4 -8.4) scale(0.7)"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></g><text y="31">Backups</text></g><g class="net-node" transform="translate(264 212)"><circle r="17" /><g transform="translate(-8.4 -8.4) scale(0.7)"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/></g><text y="31">Devices</text></g></g>
+                <g class="net-hub" transform="translate(180 118)">
+                  <circle class="hub-ring" r="30" />
+                  <circle class="hub-core" r="24" />
+                  <image href="logo-mark.png" x="-15" y="-15" width="30" height="30" />
+                  <text y="42">Your business</text>
+                </g>
+              </svg>
             </div>
           </div>
         </aside>
@@ -1343,6 +1489,47 @@
   </script>
   <script>
     (function () {
+      var header = document.querySelector("header");
+      var onScroll = function () { header.classList.toggle("scrolled", window.scrollY > 12); };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) {
+        var map = document.querySelector(".netmap-svg");
+        if (map && map.pauseAnimations) map.pauseAnimations();
+      }
+
+      if (!reduce && "IntersectionObserver" in window) {
+        var groups = [".section-heading", ".hero-visual", ".bento > *", ".three-col > *", ".two-col > *", ".contact"];
+        var items = [];
+        groups.forEach(function (sel) {
+          document.querySelectorAll(sel).forEach(function (el, i) {
+            el.classList.add("reveal");
+            if (sel.indexOf(">") > -1) el.style.transitionDelay = Math.min(i, 5) * 70 + "ms";
+            items.push(el);
+          });
+        });
+        document.documentElement.classList.add("js-reveal");
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        items.forEach(function (el) { io.observe(el); });
+      }
+
+      document.querySelectorAll(".card, .panel").forEach(function (el) {
+        el.addEventListener("pointermove", function (e) {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty("--mx", e.clientX - r.left + "px");
+          el.style.setProperty("--my", e.clientY - r.top + "px");
+        });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
       var ES = {
         "IT Services & Consulting": "Servicios y consultoría de TI",
         "Services": "Servicios",
@@ -1445,7 +1632,14 @@
         "Email GTek IT": "Escribir a GTek IT",
         "Or email directly:": "O escriba directamente a:",
         "GTek IT, operated by GTEK ASSET, INC. All rights reserved.": "GTek IT, operado por GTEK ASSET, INC. Todos los derechos reservados.",
-        "Back to top": "Volver arriba"
+        "Back to top": "Volver arriba",
+        "Connected & protected": "Conectado y protegido",
+        "Cloud": "Nube",
+        "Servers": "Servidores",
+        "Network": "Red",
+        "Backups": "Respaldos",
+        "Devices": "Dispositivos",
+        "Your business": "Su empresa"
       };
       var ES_PH = {
         "Your name": "Su nombre",
