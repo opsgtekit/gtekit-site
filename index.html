@@ -793,9 +793,6 @@
         padding-top: 2.2rem;
       }
 
-      .hero-visual {
-        order: -1;
-      }
 
       .nav-links {
         display: none;
@@ -1136,6 +1133,236 @@
         transition: none;
       }
     }
+    /* Hero v2 */
+    .hero {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      gap: 2.5rem 3rem;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.4rem 1rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .eyebrow-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .eyebrow-clients {
+      font-size: 0.82rem;
+      color: #b9c0d6;
+    }
+
+    .eyebrow-clients strong {
+      color: #e4e8f5;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 1.9vw + 1.5rem, 2.95rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h1,
+    .hero-subtitle {
+      text-wrap: balance;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      line-height: 1.5;
+      color: #cdd3e6;
+      max-width: 36rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-features {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem 1.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.97rem;
+      font-weight: 600;
+      color: #f1f3fa;
+    }
+
+    .hero-features a:hover {
+      color: var(--accent);
+    }
+
+    .hero-features svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .hero-link {
+      padding: 0.35rem 0.1rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #dfe4f3;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .hero-link:hover {
+      color: #ffffff;
+    }
+
+    .hero-note {
+      margin-top: 0.85rem;
+      font-size: 0.85rem;
+      color: #b9c0d6;
+    }
+
+    .hero-map {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .hero-map .netmap-svg {
+      width: 100%;
+      max-width: 540px;
+    }
+
+    .hero-map .net-node rect {
+      fill: #14122b;
+      stroke: rgba(var(--accent-rgb), 0.55);
+      stroke-width: 1.2;
+    }
+
+    .hero-map .net-icon path,
+    .hero-map .net-icon rect,
+    .hero-map .net-icon ellipse {
+      fill: none;
+      stroke: var(--accent-2);
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .hero-map .netmap-svg text {
+      fill: #f1f3fa;
+      font-size: 16px;
+      font-weight: 600;
+      text-anchor: middle;
+      stroke: none;
+    }
+
+    .hero-map .hub-core {
+      fill: #1c1846;
+      stroke: var(--accent);
+      stroke-width: 2;
+      filter: drop-shadow(0 0 22px rgba(var(--accent-rgb), 0.45));
+    }
+
+    .hero-map .hub-logo-bg {
+      fill: #ffffff;
+    }
+
+    .hero-map .net-hub text {
+      font-size: 14px;
+      font-weight: 700;
+      fill: #ffffff;
+    }
+
+    .hero-map .net-link {
+      stroke: rgba(var(--accent-rgb), 0.5);
+      stroke-width: 1.6;
+    }
+
+    .hero-map .net-link.faint {
+      stroke: rgba(var(--accent-rgb), 0.16);
+    }
+
+    .netmap-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(63, 191, 155, 0.6);
+      background: rgba(15, 42, 42, 0.75);
+      color: #7fe3c4;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #3fbf9b;
+      box-shadow: 0 0 8px rgba(63, 191, 155, 0.9);
+    }
+
+    .hero-stats {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding: 1.1rem 1.3rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(19, 22, 44, 0.9), rgba(6, 8, 18, 0.95));
+    }
+
+    .hero-stat-value {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #f5f7fb;
+    }
+
+    .hero-stat-sub {
+      font-size: 0.85rem;
+      color: #b9c0d6;
+    }
+
+    @media (max-width: 840px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-map .netmap-svg {
+        max-width: 460px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero-stats {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
   </style>
 </head>
 <body>
@@ -1169,80 +1396,61 @@
     <main id="top">
       <!-- HERO -->
       <section class="section hero">
-        <div>
-          <div class="eyebrow">
-            <span class="eyebrow-dot"></span>
-            <span>IT services, consulting &amp; dev</span>
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-label">IT services, consulting &amp; dev</span>
+            <span class="eyebrow-clients"><strong>Typical clients:</strong> small businesses, independent professionals &amp; startups</span>
           </div>
           <h1>
-            Technology and software for
-            <span>businesses that can’t afford downtime.</span>
+            Technology and software for businesses that
+            <span>can’t afford downtime.</span>
           </h1>
-          <p class="hero-subtitle">
-            GTek IT designs, secures, and supports the systems your business runs
-            on: cloud and networks, security, and custom tools that keep working
-            when you need them most.
-          </p>
+          <p class="hero-subtitle">Infrastructure, security and custom software, handled for you.</p>
 
-          <div class="hero-badges">
-            <span class="badge">Infrastructure &amp; cloud</span>
-            <span class="badge">IT consulting &amp; security</span>
-            <span class="badge">Custom dev &amp; automation</span>
-          </div>
+          <ul class="hero-features">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 11 3.5 3.5 0 0 0 7 18z"/></svg><a href="#services">Infrastructure &amp; cloud</a></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><a href="#services">IT consulting &amp; security</a></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg><a href="#services">Custom dev &amp; automation</a></li>
+          </ul>
 
           <div class="hero-actions">
             <a href="#contact" class="btn-primary">
               Schedule an IT review
               <span>➝</span>
             </a>
-            <a href="#services" class="btn-ghost">
-              View services
-            </a>
+            <a href="#services" class="hero-link">View services</a>
           </div>
-
-          <p class="hero-meta">
-            <strong>Typical clients:</strong> small businesses, independent
-            professionals, and startups that rely on dependable technology.
-          </p>
+          <p class="hero-note">A 30-minute remote call to review your setup.</p>
         </div>
 
-        <aside class="hero-visual" aria-hidden="true">
-          <div class="hero-visual-inner">
-            <div class="grid-lines"></div>
-            <div class="hero-kpi-row">
-              <div class="kpi-card">
-                <div class="kpi-label">Response Target</div>
-                <div class="kpi-value">Same day</div>
-                <div class="kpi-sub">For active support requests.</div>
-                <div class="kpi-pill">Support</div>
-              </div>
-              <div class="kpi-card">
-                <div class="kpi-label">Engagements</div>
-                <div class="kpi-value">Fixed scope</div>
-                <div class="kpi-sub">Defined deliverables up front.</div>
-                <div class="kpi-pill">Clear</div>
-              </div>
-            </div>
-
-            <div class="netmap">
-              <div class="diagram-tag">Connected &amp; protected</div>
-              <svg class="netmap-svg" viewBox="0 0 360 250" role="img" aria-label="Network of cloud, servers, network, security, backups and devices connected to your business">
-                <g class="net-links">
-                  <path class="net-link faint" d="M62,48 L298,48" /><path class="net-link faint" d="M44,140 L96,212" /><path class="net-link faint" d="M316,140 L264,212" />
-                  <path id="link-cloud" class="net-link" d="M180,118 L62,48" /><path id="link-servers" class="net-link" d="M180,118 L298,48" /><path id="link-network" class="net-link" d="M180,118 L44,140" /><path id="link-security" class="net-link" d="M180,118 L316,140" /><path id="link-backups" class="net-link" d="M180,118 L96,212" /><path id="link-devices" class="net-link" d="M180,118 L264,212" />
-                </g>
-                <g class="net-pulses"><circle class="net-pulse" r="3"><animateMotion dur="2.60s" begin="0s" repeatCount="indefinite"><mpath href="#link-cloud" /></animateMotion></circle><circle class="net-pulse" r="3"><animateMotion dur="2.95s" begin="-0.46s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#link-servers" /></animateMotion></circle><circle class="net-pulse" r="3"><animateMotion dur="3.30s" begin="-0.91s" repeatCount="indefinite"><mpath href="#link-network" /></animateMotion></circle><circle class="net-pulse" r="3"><animateMotion dur="3.65s" begin="-1.36s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#link-security" /></animateMotion></circle><circle class="net-pulse" r="3"><animateMotion dur="4.00s" begin="-1.81s" repeatCount="indefinite"><mpath href="#link-backups" /></animateMotion></circle><circle class="net-pulse" r="3"><animateMotion dur="4.35s" begin="-2.26s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#link-devices" /></animateMotion></circle></g>
-                <g class="net-nodes"><g class="net-node" transform="translate(62 48)"><circle r="17" /><g transform="translate(-8.4 -8.4) scale(0.7)"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 11 3.5 3.5 0 0 0 7 18z"/></g><text y="31">Cloud</text></g><g class="net-node" transform="translate(298 48)"><circle r="17" /><g transform="translate(-8.4 -8.4) scale(0.7)"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></g><text y="31">Servers</text></g><g class="net-node" transform="translate(44 140)"><circle r="17" /><g transform="translate(-8.4 -8.4) scale(0.7)"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.8 16a5 5 0 0 1 6.4 0M12 19.5h.01"/></g><text y="31">Network</text></g><g class="net-node" transform="translate(316 140)"><circle r="17" /><g transform="translate(-8.4 -8.4) scale(0.7)"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></g><text y="31">Security</text></g><g class="net-node" transform="translate(96 212)"><circle r="17" /><g transform="translate(-8.4 -8.4) scale(0.7)"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></g><text y="31">Backups</text></g><g class="net-node" transform="translate(264 212)"><circle r="17" /><g transform="translate(-8.4 -8.4) scale(0.7)"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/></g><text y="31">Devices</text></g></g>
-                <g class="net-hub" transform="translate(180 118)">
-                  <circle class="hub-ring" r="30" />
-                  <circle class="hub-core" r="24" />
-                  <image href="logo-mark.png" x="-15" y="-15" width="30" height="30" />
-                  <text y="42">Your business</text>
-                </g>
-              </svg>
-            </div>
-          </div>
+        <aside class="hero-map" aria-hidden="true">
+          <svg class="netmap-svg" viewBox="0 0 520 410" role="img" aria-label="Network of cloud, servers, network, security, backups and devices connected to your business">
+            <g class="net-links"><path class="net-link faint" d="M260,42 L436,122" /><path class="net-link faint" d="M436,122 L436,288" /><path class="net-link faint" d="M436,288 L260,368" /><path class="net-link faint" d="M260,368 L84,288" /><path class="net-link faint" d="M84,288 L84,122" /><path class="net-link faint" d="M84,122 L260,42" /><path id="link-cloud" class="net-link" d="M260,205 L260,42" /><path id="link-network" class="net-link" d="M260,205 L436,122" /><path id="link-security" class="net-link" d="M260,205 L436,288" /><path id="link-backups" class="net-link" d="M260,205 L260,368" /><path id="link-devices" class="net-link" d="M260,205 L84,288" /><path id="link-servers" class="net-link" d="M260,205 L84,122" /></g>
+            <g class="net-pulses"><circle class="net-pulse" r="3.5"><animateMotion dur="2.60s" begin="0.00s" repeatCount="indefinite"><mpath href="#link-cloud" /></animateMotion></circle><circle class="net-pulse" r="3.5"><animateMotion dur="2.95s" begin="-0.46s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#link-network" /></animateMotion></circle><circle class="net-pulse" r="3.5"><animateMotion dur="3.30s" begin="-0.91s" repeatCount="indefinite"><mpath href="#link-security" /></animateMotion></circle><circle class="net-pulse" r="3.5"><animateMotion dur="3.65s" begin="-1.36s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#link-backups" /></animateMotion></circle><circle class="net-pulse" r="3.5"><animateMotion dur="4.00s" begin="-1.81s" repeatCount="indefinite"><mpath href="#link-devices" /></animateMotion></circle><circle class="net-pulse" r="3.5"><animateMotion dur="4.35s" begin="-2.26s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#link-servers" /></animateMotion></circle></g>
+            <g class="net-nodes"><g class="net-node" transform="translate(260 42)"><rect x="-76" y="-23" width="152" height="46" rx="12" /><g class="net-icon" transform="translate(-62 -10) scale(0.84)"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 11 3.5 3.5 0 0 0 7 18z"/></g><text x="12" y="5.5">Cloud</text></g><g class="net-node" transform="translate(436 122)"><rect x="-76" y="-23" width="152" height="46" rx="12" /><g class="net-icon" transform="translate(-62 -10) scale(0.84)"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.8 16a5 5 0 0 1 6.4 0M12 19.5h.01"/></g><text x="12" y="5.5">Network</text></g><g class="net-node" transform="translate(436 288)"><rect x="-76" y="-23" width="152" height="46" rx="12" /><g class="net-icon" transform="translate(-62 -10) scale(0.84)"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></g><text x="12" y="5.5">Security</text></g><g class="net-node" transform="translate(260 368)"><rect x="-76" y="-23" width="152" height="46" rx="12" /><g class="net-icon" transform="translate(-62 -10) scale(0.84)"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></g><text x="12" y="5.5">Backups</text></g><g class="net-node" transform="translate(84 288)"><rect x="-76" y="-23" width="152" height="46" rx="12" /><g class="net-icon" transform="translate(-62 -10) scale(0.84)"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/></g><text x="12" y="5.5">Devices</text></g><g class="net-node" transform="translate(84 122)"><rect x="-76" y="-23" width="152" height="46" rx="12" /><g class="net-icon" transform="translate(-62 -10) scale(0.84)"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></g><text x="12" y="5.5">Servers</text></g></g>
+            <g class="net-hub" transform="translate(260 205)">
+              <circle class="hub-ring" r="74" />
+              <circle class="hub-core" r="70" />
+              <circle class="hub-logo-bg" cy="-16" r="25" />
+              <image href="logo-mark.png" x="-18" y="-34" width="36" height="36" />
+              <text y="31">Your business</text>
+            </g>
+          </svg>
+          <div class="netmap-badge"><span class="badge-dot"></span>Connected &amp; protected</div>
         </aside>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="kpi-label">Response Target</span>
+            <span class="hero-stat-value">Same day</span>
+            <span class="hero-stat-sub">For active support requests.</span>
+          </div>
+          <div class="hero-stat">
+            <span class="kpi-label">Engagements</span>
+            <span class="hero-stat-value">Fixed scope</span>
+            <span class="hero-stat-sub">Defined deliverables up front.</span>
+          </div>
+        </div>
       </section>
 
       <!-- SERVICES -->
@@ -1501,7 +1709,7 @@
       }
 
       if (!reduce && "IntersectionObserver" in window) {
-        var groups = [".section-heading", ".hero-visual", ".bento > *", ".three-col > *", ".two-col > *", ".contact"];
+        var groups = [".section-heading", ".hero-map", ".hero-stats > *", ".bento > *", ".three-col > *", ".two-col > *", ".contact"];
         var items = [];
         groups.forEach(function (sel) {
           document.querySelectorAll(sel).forEach(function (el, i) {
@@ -1538,8 +1746,11 @@
         "Contact": "Contacto",
         "Contact us": "Contáctenos",
         "IT services, consulting & dev": "Servicios de TI, consultoría y desarrollo",
-        "Technology and software for": "Tecnología y software para",
-        "businesses that can’t afford downtime.": "empresas que no pueden darse el lujo de detenerse.",
+        "Technology and software for businesses that": "Tecnología y software para empresas que",
+        "can’t afford downtime.": "no pueden darse el lujo de detenerse.",
+        "Infrastructure, security and custom software, handled for you.": "Infraestructura, seguridad y software a la medida, gestionados por nosotros.",
+        "A 30-minute remote call to review your setup.": "Una llamada remota de 30 minutos para revisar su configuración.",
+        "small businesses, independent professionals & startups": "pequeñas empresas, profesionales independientes y startups",
         "GTek IT designs, secures, and supports the systems your business runs on: cloud and networks, security, and custom tools that keep working when you need them most.": "GTek IT diseña, protege y da soporte a los sistemas con los que funciona su empresa: nube y redes, seguridad y herramientas a la medida que siguen funcionando cuando más las necesita.",
         "Infrastructure & cloud": "Infraestructura y nube",
         "IT consulting & security": "Consultoría de TI y seguridad",
