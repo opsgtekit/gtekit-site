@@ -1834,29 +1834,5 @@
       });
     })();
   </script>
-  <script>
-    (function () {
-      var lang = document.documentElement.lang === "es" ? "es" : "en";
-      document.querySelectorAll(".lang-switch a").forEach(function (a) {
-        a.addEventListener("click", function () {
-          try { localStorage.setItem("gtek-lang", a.getAttribute("hreflang")); } catch (e) {}
-        });
-      });
-      // A direct visit to /es/ always shows Spanish (and becomes the remembered choice).
-      // On the English page: ?lang=es, a remembered Spanish choice, or a first visit
-      // from a Spanish-language browser goes to /es/.
-      var param = new URLSearchParams(location.search).get("lang");
-      var saved = null;
-      try { saved = localStorage.getItem("gtek-lang"); } catch (e) {}
-      if (lang === "es") {
-        if (param === "en") { location.replace("/" + location.hash); return; }
-        try { localStorage.setItem("gtek-lang", "es"); } catch (e) {}
-        return;
-      }
-      var want = param || saved;
-      if (!want && (navigator.language || "").toLowerCase().indexOf("es") === 0) want = "es";
-      if (want === "es") location.replace("/es/" + location.hash);
-    })();
-  </script>
 </body>
 </html>
