@@ -110,18 +110,24 @@
     "Start with a free 30-minute IT review": "Comience con una revisión de IT gratuita de 30 minutos",
     "Send message": "Enviar mensaje",
     "Contact Us": "Contáctenos",
-    "Reliable IT for Businesses That Can’t Afford Downtime.": "Tecnología confiable para negocios que no pueden detenerse.",
-    "Your IT Team, On Demand.": "Su equipo de IT, cuando lo necesite.",
-    "A full IT team whenever you need it: infrastructure, security and custom software.": "Un equipo de IT completo: infraestructura, seguridad y software a la medida."
+    "Reliable IT for Businesses That Can’t Afford Downtime.": "Tecnología Confiable Para Negocios Que No Pueden Detenerse.",
+    "Your IT Team, On Demand.": "Su Equipo de IT, Cuando Lo Necesite.",
+    "A full IT team whenever you need it: infrastructure, security and custom software.": "Un equipo de IT completo: infraestructura, seguridad y software a la medida.",
+    "access & hardening": "accesos y protección",
+    "backups & failover": "respaldos y continuidad",
+    "on-prem & cloud": "locales y en la nube",
+    "hybrid setups": "configuración híbrida",
+    "DNS & domains": "DNS y dominios",
+    "endpoint security": "seguridad de equipos"
   },
   "placeholders": {
     "Your name": "Su nombre",
     "you@company.com": "usted@empresa.com",
     "Systems, tools, and what keeps breaking or slowing you down.": "Sistemas, herramientas y lo que sigue fallando o le hace perder tiempo."
   },
-  "title": "GTek IT – Servicios de IT, consultoría y desarrollo",
+  "title": "GTek IT – Servicios de IT, Consultoría y Desarrollo",
   "description": "GTek IT diseña, protege y da soporte a infraestructura de IT y crea software a la medida para pequeñas empresas, profesionales independientes y equipos en crecimiento.",
-  "og_description": "Infraestructura, seguridad y software a la medida para negocios que no pueden detenerse. Agende una revisión de IT gratuita de 30 minutos.",
-  "og_image_alt": "GTek IT – Servicios de IT y consultoría",
+  "og_description": "Tecnología confiable para negocios que no pueden detenerse. Su equipo de IT, cuando lo necesite. Agende una revisión de IT gratuita de 30 minutos.",
+  "og_image_alt": "GTek IT – Servicios de IT y Consultoría",
   "map_label": "Red de nube, servidores, red, seguridad, respaldos y dispositivos conectados a su empresa"
 }
