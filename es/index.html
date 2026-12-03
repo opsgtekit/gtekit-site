@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>GTek IT – Servicios de TI, consultoría y desarrollo</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="preload" href="/fonts/plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="canonical" href="https://www.gtekit.com/es/" />
+  <link rel="alternate" hreflang="en" href="https://www.gtekit.com/" />
+  <link rel="alternate" hreflang="es" href="https://www.gtekit.com/es/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.gtekit.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="GTek IT" />
+  <meta property="og:url" content="https://www.gtekit.com/es/" />
+  <meta property="og:title" content="GTek IT – Servicios de TI, consultoría y desarrollo" />
+  <meta property="og:description" content="Infraestructura, seguridad y software a la medida para empresas que no pueden darse el lujo de detenerse. Agende una revisión de TI gratuita de 30 minutos." />
+  <meta property="og:image" content="https://www.gtekit.com/og-image-es.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="GTek IT – Servicios de TI y consultoría" />
+  <meta property="og:locale" content="es_US" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta
+    name="description"
+    content="GTek IT diseña, protege y da soporte a infraestructura de TI y crea software a la medida para pequeñas empresas, profesionales independientes y equipos en crecimiento."
+  />
+  <style>
+    :root {
+      --bg: #05070b;
+      --bg-alt: #0b1018;
+      --accent: #8b7dff;
+      --accent-rgb: 139, 125, 255;
+      --accent-2: #c9c0ff;
+      --glow: #17142e;
+      --accent-soft: rgba(var(--accent-rgb), 0.12);
+      --text: #f5f7fb;
+      --text-muted: #a5afc7;
+      --border: #252b3a;
+      --card: #0e1420;
+      --max-width: 1120px;
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, var(--glow) 0, #05070b 48%, #000 100%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      backdrop-filter: blur(16px) saturate(160%);
+      background: rgba(6, 7, 14, 0.55);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    header.scrolled {
+      background: rgba(8, 9, 18, 0.72);
+      border-bottom-color: rgba(var(--accent-rgb), 0.22);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    header .nav {
+      transition: padding 0.3s ease;
+    }
+
+    header.scrolled .nav {
+      padding-top: 0.6rem;
+      padding-bottom: 0.6rem;
+    }
+
+    .nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #ffffff, var(--accent-2) 30%, var(--accent) 100%);
+      box-shadow: 0 0 18px rgba(var(--accent-rgb), 0.65);
+    }
+
+    .brand-img {
+      width: 34px;
+      height: 34px;
+      padding: 4px;
+      border-radius: 9px;
+      background: #ffffff;
+      box-shadow: 0 0 16px rgba(var(--accent-rgb), 0.45);
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-text span:first-child {
+      font-size: 0.88rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .brand-text span:last-child {
+      font-weight: 600;
+      font-size: 1.02rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.3rem;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .nav-links {
+      margin-left: auto;
+    }
+
+    .hp-field {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .form-status {
+      min-height: 1.2em;
+      margin-top: 0.6rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .form-status.ok {
+      color: #7fe3c4;
+    }
+
+    .form-status.err {
+      color: #ff9b9b;
+    }
+
+    .contact-submit:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.03);
+      flex-shrink: 0;
+    }
+
+    .lang-switch a {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 0.32rem 0.62rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-switch a[aria-current="page"] {
+      background: rgba(var(--accent-rgb), 0.16);
+      color: var(--accent);
+    }
+
+    .lang-switch a:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 2px;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.18s ease-out;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(var(--accent-rgb), 0.7);
+      background: radial-gradient(circle at 0 0, rgba(var(--accent-rgb), 0.18), transparent);
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-cta span {
+      font-size: 1.05rem;
+      transform: translateY(1px);
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 2.2rem 1.25rem;
+    }
+
+    .hero {
+      padding-top: 3.1rem;
+      padding-bottom: 3.1rem;
+      display: grid;
+      grid-template-columns: minmax(0, 3.2fr) minmax(0, 2.3fr);
+      gap: 2.8rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.2rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(var(--accent-rgb), 0.18);
+      color: var(--accent);
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+      box-shadow: 0 0 10px rgba(var(--accent-rgb), 0.9);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 3vw + 1.6rem, 3.1rem);
+      line-height: 1.03;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(120deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 0.97rem;
+      color: var(--text-muted);
+      max-width: 34rem;
+      margin-bottom: 1.7rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-bottom: 1.9rem;
+    }
+
+    .badge {
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(6, 9, 18, 0.9);
+      color: var(--text-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      align-items: center;
+    }
+
+    .btn-primary {
+      padding: 0.75rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #020308;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 14px 30px rgba(var(--accent-rgb), 0.45);
+    }
+
+    .btn-primary span {
+      font-size: 1.1rem;
+      transform: translateY(1px);
+    }
+
+    .btn-ghost {
+      padding: 0.65rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(6, 9, 18, 0.9);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .hero-meta {
+      margin-top: 1.4rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta strong {
+      color: #d6def5;
+    }
+
+    .hero-visual {
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      background: radial-gradient(
+          circle at top left,
+          rgba(var(--accent-rgb), 0.12),
+          transparent 55%
+        ),
+        radial-gradient(circle at bottom right, #03040a, #020308 60%);
+      padding: 1.1rem;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-visual-inner {
+      border-radius: calc(var(--radius-xl) - 6px);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 1.1rem;
+      background: radial-gradient(circle at top, #111827, #05070b 60%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(
+          rgba(255, 255, 255, 0.04) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.04) 1px,
+          transparent 1px
+        );
+      background-size: 36px 36px;
+      opacity: 0.35;
+      mask-image: radial-gradient(circle at center, black 0, transparent 75%);
+      pointer-events: none;
+    }
+
+    .hero-kpi-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .kpi-card {
+      flex: 1 1 160px;
+      min-width: 0;
+      padding: 0.8rem 0.9rem 2rem;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(3, 6, 18, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.4rem;
+    }
+
+    .kpi-value {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+
+    .kpi-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .kpi-pill {
+      position: absolute;
+      bottom: 0.5rem;
+      right: 0.7rem;
+      font-size: 0.7rem;
+      padding: 0.17rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(var(--accent-rgb), 0.2);
+      color: var(--accent);
+    }
+
+    .diagram {
+      margin-top: 0.6rem;
+      padding: 2.3rem 0.9rem 0.95rem;
+      border-radius: 14px;
+      border: 1px dashed rgba(255, 255, 255, 0.27);
+      background: radial-gradient(circle at center, #070b13, #020308);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .diagram-col h4 {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #d5e3ff;
+      margin-bottom: 0.35rem;
+    }
+
+    .diagram-col ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.5rem;
+    }
+
+    .diagram-col li {
+      padding: 0.12rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .diagram-tag {
+      position: absolute;
+      top: 0.55rem;
+      right: 0.65rem;
+      font-size: 0.72rem;
+      padding: 0.1rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text-muted);
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .section-heading {
+      text-align: center;
+      max-width: 40rem;
+      margin: 0 auto 1.8rem;
+    }
+
+    .section-heading h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-heading p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.7rem;
+    }
+
+    .pill-row span {
+      font-size: 0.72rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+    }
+
+    .three-col {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: linear-gradient(
+        145deg,
+        rgba(19, 26, 40, 0.96),
+        rgba(4, 8, 18, 0.97)
+      );
+      padding: 1rem;
+    }
+
+    .card h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .card small {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 0.3rem;
+    }
+
+    .card p {
+      font-size: 0.87rem;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .card ul {
+      list-style: none;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .card ul li::before {
+      content: "•";
+      margin-right: 0.4rem;
+      color: var(--accent);
+    }
+
+    .metrics-band {
+      margin-top: 2.1rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: radial-gradient(
+        circle at left,
+        rgba(var(--accent-rgb), 0.18),
+        rgba(4, 7, 16, 0.95)
+      );
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.4rem;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .metrics-band strong {
+      color: #e8f1ff;
+    }
+
+    .metrics-band-item {
+      min-width: 140px;
+    }
+
+    .metrics-band-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: rgba(224, 235, 255, 0.75);
+      margin-bottom: 0.15rem;
+    }
+
+    .metrics-band-value {
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 2fr);
+      gap: 1.5rem;
+      align-items: flex-start;
+      margin-top: 0.6rem;
+    }
+
+    .list {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .list h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.35rem;
+      color: #e1e8ff;
+    }
+
+    .list ul {
+      list-style: none;
+    }
+
+    .list li {
+      margin-bottom: 0.25rem;
+    }
+
+    .list li::before {
+      content: "—";
+      margin-right: 0.4rem;
+      color: var(--accent);
+    }
+
+    .panel {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: radial-gradient(circle at top, #101624, #05060b);
+      padding: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .panel h3 {
+      font-size: 0.98rem;
+      margin-bottom: 0.4rem;
+      color: #e1e8ff;
+    }
+
+    .panel-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      margin-bottom: 0.2rem;
+      display: inline-block;
+    }
+
+    .panel-rows {
+      margin-top: 0.4rem;
+      display: grid;
+      gap: 0.2rem;
+    }
+
+    .panel-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    .panel-row span:first-child {
+      color: var(--text-muted);
+    }
+
+    .panel-row span:last-child {
+      color: #e1e8ff;
+    }
+
+    .contact {
+      margin-top: 2.3rem;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border);
+      background: radial-gradient(
+        circle at right,
+        rgba(var(--accent-rgb), 0.16),
+        rgba(3, 5, 12, 0.98)
+      );
+      padding: 1.4rem 1.2rem;
+      display: grid;
+      grid-template-columns: minmax(0, 2.4fr) minmax(0, 2fr);
+      gap: 1.2rem;
+      align-items: center;
+    }
+
+    .contact h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .contact p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      max-width: 26rem;
+    }
+
+    .contact-meta {
+      margin-top: 0.6rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 0.7rem;
+      font-size: 0.84rem;
+    }
+
+    .field {
+      display: grid;
+      gap: 0.2rem;
+    }
+
+    .field label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .field input,
+    .field textarea {
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(3, 5, 12, 0.96);
+      padding: 0.55rem 0.7rem;
+      color: var(--text);
+      font: inherit;
+      resize: vertical;
+      min-height: 36px;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: rgba(165, 175, 199, 0.6);
+    }
+
+    .contact-submit {
+      justify-self: flex-start;
+      margin-top: 0.2rem;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      margin-top: 2.6rem;
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.2rem 1.25rem 1.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.7rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      opacity: 0.8;
+    }
+
+    .footer-links a:hover {
+      opacity: 1;
+    }
+
+    @media (max-width: 840px) {
+      .hero,
+      .contact,
+      .two-col,
+      .three-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 2.2rem;
+      }
+
+
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero-badges,
+      .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .metrics-band {
+        flex-direction: column;
+      }
+
+      .diagram {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    /* Heading font: Plus Jakarta Sans (self-hosted, SIL Open Font License) */
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      src: url("/fonts/plus-jakarta-sans-latin-600-normal.woff2") format("woff2");
+      font-weight: 600;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Plus Jakarta Sans";
+      src: url("/fonts/plus-jakarta-sans-latin-700-normal.woff2") format("woff2");
+      font-weight: 700;
+      font-display: swap;
+    }
+
+    h1,
+    h2,
+    h3,
+    .brand-text span:last-child {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      letter-spacing: -0.01em;
+    }
+    /* Services bento grid */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: minmax(150px, auto);
+      gap: 1rem;
+    }
+
+    .bento .card {
+      position: relative;
+      overflow: hidden;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bento-feature {
+      grid-column: span 2;
+      grid-row: span 2;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(var(--accent-rgb), 0.22), transparent 55%),
+        linear-gradient(145deg, rgba(19, 26, 40, 0.96), rgba(4, 8, 18, 0.97));
+      border-color: rgba(var(--accent-rgb), 0.35);
+    }
+
+    .bento-feature h3 {
+      font-size: 1.35rem;
+      line-height: 1.25;
+      margin-bottom: 0.55rem;
+    }
+
+    .bento-feature p {
+      font-size: 0.95rem;
+      max-width: 30rem;
+    }
+
+    .bento-wide {
+      grid-column: span 2;
+    }
+
+    .bento-long {
+      grid-column: span 3;
+    }
+
+    .bento-icon {
+      width: 34px;
+      height: 34px;
+      padding: 7px;
+      margin-bottom: 0.85rem;
+      border-radius: 10px;
+      background: rgba(var(--accent-rgb), 0.14);
+      border: 1px solid rgba(var(--accent-rgb), 0.3);
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .bento .bento-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.4rem;
+    }
+
+    .bento .bento-chips li {
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.8rem;
+    }
+
+    .bento .bento-chips li::before {
+      content: none;
+    }
+
+    .bento-net {
+      margin-top: auto;
+      padding-top: 1rem;
+      width: 100%;
+      max-width: 380px;
+      align-self: flex-end;
+      opacity: 0.85;
+    }
+
+    .bento-net path {
+      fill: none;
+      stroke: rgba(var(--accent-rgb), 0.35);
+      stroke-width: 1.5;
+    }
+
+    .bento-net circle {
+      fill: #0b0f1c;
+      stroke: var(--accent);
+      stroke-width: 2;
+    }
+
+    .bento-net circle.hub {
+      fill: var(--accent);
+    }
+
+    .bento-stat {
+      justify-content: flex-end;
+    }
+
+    .bento-stat-value {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #f5f7fb;
+    }
+
+    .bento-stat-accent {
+      background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.35), rgba(var(--accent-rgb), 0.08));
+      border-color: rgba(var(--accent-rgb), 0.45);
+    }
+
+    @media (max-width: 840px) {
+      .bento {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: auto;
+      }
+
+      .bento-feature,
+      .bento-wide,
+      .bento-long,
+      .bento-stat-accent {
+        grid-column: span 2;
+        grid-row: auto;
+      }
+
+      .bento-stat {
+        min-height: 120px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .bento {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .bento-feature,
+      .bento-wide,
+      .bento-long,
+      .bento-stat,
+      .bento-stat-accent {
+        grid-column: auto;
+      }
+    }
+    /* Hero network animation */
+    .netmap {
+      margin-top: 0.6rem;
+      padding: 2.1rem 0.5rem 0.4rem;
+      border-radius: 14px;
+      border: 1px dashed rgba(255, 255, 255, 0.2);
+      background: radial-gradient(circle at center, rgba(var(--accent-rgb), 0.1), #020308 70%);
+      position: relative;
+    }
+
+    .netmap-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .net-link {
+      fill: none;
+      stroke: rgba(var(--accent-rgb), 0.45);
+      stroke-width: 1.4;
+    }
+
+    .net-link.faint {
+      stroke: rgba(var(--accent-rgb), 0.18);
+      stroke-dasharray: 3 5;
+    }
+
+    .net-pulse {
+      fill: var(--accent-2);
+      filter: drop-shadow(0 0 4px rgba(var(--accent-rgb), 0.9));
+    }
+
+    .net-node > circle {
+      fill: #0b0d1a;
+      stroke: rgba(var(--accent-rgb), 0.7);
+      stroke-width: 1.5;
+    }
+
+    .net-node path,
+    .net-node rect,
+    .net-node ellipse {
+      fill: none;
+      stroke: var(--accent-2);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .netmap-svg text {
+      paint-order: stroke;
+      stroke: #05060c;
+      stroke-width: 4px;
+      stroke-linejoin: round;
+      fill: var(--text-muted);
+      font-size: 11px;
+      text-anchor: middle;
+      letter-spacing: 0.02em;
+    }
+
+    .net-hub text {
+      fill: #f5f7fb;
+      font-weight: 600;
+    }
+
+    .hub-core {
+      fill: #ffffff;
+      filter: drop-shadow(0 0 14px rgba(var(--accent-rgb), 0.7));
+    }
+
+    .hub-ring {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1.5;
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: hub-ring 2.8s ease-out infinite;
+    }
+
+    @keyframes hub-ring {
+      0% { transform: scale(0.8); opacity: 0.9; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+
+    /* Scroll reveal and card glow */
+    .js-reveal .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .js-reveal .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .card,
+    .panel {
+      position: relative;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .card::after,
+    .panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(
+        280px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(var(--accent-rgb), 0.16),
+        transparent 60%
+      );
+    }
+
+    .card:hover,
+    .panel:hover {
+      border-color: rgba(var(--accent-rgb), 0.45);
+    }
+
+    .card:hover::after,
+    .panel:hover::after {
+      opacity: 1;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hub-ring {
+        animation: none;
+        opacity: 0;
+      }
+
+      .net-pulse {
+        display: none;
+      }
+
+      .js-reveal .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+    /* Hero v2 */
+    .hero {
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+      gap: 2.5rem 3rem;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.4rem 1rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .eyebrow-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .eyebrow-clients {
+      font-size: 0.82rem;
+      color: #b9c0d6;
+    }
+
+    .eyebrow-clients strong {
+      color: #e4e8f5;
+      font-weight: 600;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 1.9vw + 1.5rem, 2.95rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h1,
+    .hero-subtitle {
+      text-wrap: balance;
+    }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      line-height: 1.5;
+      color: #cdd3e6;
+      max-width: 36rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-features {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem 1.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.97rem;
+      font-weight: 600;
+      color: #f1f3fa;
+    }
+
+    .hero-features a:hover {
+      color: var(--accent);
+    }
+
+    .hero-features svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .hero-link {
+      padding: 0.35rem 0.1rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #dfe4f3;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .hero-link:hover {
+      color: #ffffff;
+    }
+
+    .hero-note {
+      margin-top: 0.85rem;
+      font-size: 0.85rem;
+      color: #b9c0d6;
+    }
+
+    .hero-map {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .hero-map .netmap-svg {
+      width: 100%;
+      max-width: 540px;
+    }
+
+    .hero-map .net-node rect {
+      fill: #14122b;
+      stroke: rgba(var(--accent-rgb), 0.55);
+      stroke-width: 1.2;
+    }
+
+    .hero-map .net-icon path,
+    .hero-map .net-icon rect,
+    .hero-map .net-icon ellipse {
+      fill: none;
+      stroke: var(--accent-2);
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .hero-map .netmap-svg text {
+      fill: #f1f3fa;
+      font-size: 16px;
+      font-weight: 600;
+      text-anchor: middle;
+      stroke: none;
+    }
+
+    .hero-map .hub-core {
+      fill: #1c1846;
+      stroke: var(--accent);
+      stroke-width: 2;
+      filter: drop-shadow(0 0 22px rgba(var(--accent-rgb), 0.45));
+    }
+
+    .hero-map .hub-logo-bg {
+      fill: #ffffff;
+    }
+
+    .hero-map .net-hub text {
+      font-size: 14px;
+      font-weight: 700;
+      fill: #ffffff;
+    }
+
+    .hero-map .net-link {
+      stroke: rgba(var(--accent-rgb), 0.5);
+      stroke-width: 1.6;
+    }
+
+    .hero-map .net-link.faint {
+      stroke: rgba(var(--accent-rgb), 0.16);
+    }
+
+    .netmap-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.95rem;
+      border-radius: 999px;
+      border: 1px solid rgba(63, 191, 155, 0.6);
+      background: rgba(15, 42, 42, 0.75);
+      color: #7fe3c4;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #3fbf9b;
+      box-shadow: 0 0 8px rgba(63, 191, 155, 0.9);
+    }
+
+    .hero-stats {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .hero-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      padding: 1.1rem 1.3rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: linear-gradient(145deg, rgba(19, 22, 44, 0.9), rgba(6, 8, 18, 0.95));
+    }
+
+    .hero-stat-value {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #f5f7fb;
+    }
+
+    .hero-stat-sub {
+      font-size: 0.85rem;
+      color: #b9c0d6;
+    }
+
+    @media (max-width: 840px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-map .netmap-svg {
+        max-width: 460px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero-stats {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="nav">
+        <a href="#top" class="brand">
+          <img class="brand-img" src="/logo-mark.png" alt="GTek IT logo"
+            onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'brand-logo'}))" />
+          <div class="brand-text">
+            <span>Servicios y consultoría de TI</span>
+            <span>GTek IT</span>
+          </div>
+        </a>
+        <nav class="nav-links">
+          <a href="#services">Servicios</a>
+          <a href="#clients">A quién ayudamos</a>
+          <a href="#edge">Por qué GTek IT</a>
+          <a href="#contact">Contacto</a>
+          <a href="mailto:ops@gtekit.com" class="nav-cta">
+            Contáctenos <span>↗</span>
+          </a>
+        </nav>
+        <nav class="lang-switch" aria-label="Language / Idioma">
+          <a href="/" hreflang="en" lang="en">EN</a>
+          <a href="/es/" hreflang="es" lang="es" aria-current="page">ES</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="section hero">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-label">Servicios de TI, consultoría y desarrollo</span>
+            <span class="eyebrow-clients"><strong>Clientes típicos:</strong> pequeñas empresas, profesionales independientes y startups</span>
+          </div>
+          <h1>
+            Tecnología y software para empresas que
+            <span>no pueden darse el lujo de detenerse.</span>
+          </h1>
+          <p class="hero-subtitle">Infraestructura, seguridad y software a la medida, gestionados por nosotros.</p>
+
+          <ul class="hero-features">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 11 3.5 3.5 0 0 0 7 18z"/></svg><a href="#services">Infraestructura y nube</a></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><a href="#services">Consultoría de TI y seguridad</a></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg><a href="#services">Desarrollo a la medida y automatización</a></li>
+          </ul>
+
+          <div class="hero-actions">
+            <a href="#contact" class="btn-primary">
+              Agende una revisión de TI
+              <span>➝</span>
+            </a>
+            <a href="#services" class="hero-link">Ver servicios</a>
+          </div>
+          <p class="hero-note">Una llamada remota gratuita de 30 minutos para revisar su configuración, sin compromiso.</p>
+        </div>
+
+        <aside class="hero-map" aria-hidden="true">
+          <svg class="netmap-svg" viewBox="0 0 520 410" role="img" aria-label="Red de nube, servidores, red, seguridad, respaldos y dispositivos conectados a su empresa">
+            <g class="net-links"><path class="net-link faint" d="M260,42 L436,122" /><path class="net-link faint" d="M436,122 L436,288" /><path class="net-link faint" d="M436,288 L260,368" /><path class="net-link faint" d="M260,368 L84,288" /><path class="net-link faint" d="M84,288 L84,122" /><path class="net-link faint" d="M84,122 L260,42" /><path id="link-cloud" class="net-link" d="M260,205 L260,42" /><path id="link-network" class="net-link" d="M260,205 L436,122" /><path id="link-security" class="net-link" d="M260,205 L436,288" /><path id="link-backups" class="net-link" d="M260,205 L260,368" /><path id="link-devices" class="net-link" d="M260,205 L84,288" /><path id="link-servers" class="net-link" d="M260,205 L84,122" /></g>
+            <g class="net-pulses"><circle class="net-pulse" r="3.5"><animateMotion dur="2.60s" begin="0.00s" repeatCount="indefinite"><mpath href="#link-cloud" /></animateMotion></circle><circle class="net-pulse" r="3.5"><animateMotion dur="2.95s" begin="-0.46s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#link-network" /></animateMotion></circle><circle class="net-pulse" r="3.5"><animateMotion dur="3.30s" begin="-0.91s" repeatCount="indefinite"><mpath href="#link-security" /></animateMotion></circle><circle class="net-pulse" r="3.5"><animateMotion dur="3.65s" begin="-1.36s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#link-backups" /></animateMotion></circle><circle class="net-pulse" r="3.5"><animateMotion dur="4.00s" begin="-1.81s" repeatCount="indefinite"><mpath href="#link-devices" /></animateMotion></circle><circle class="net-pulse" r="3.5"><animateMotion dur="4.35s" begin="-2.26s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#link-servers" /></animateMotion></circle></g>
+            <g class="net-nodes"><g class="net-node" transform="translate(260 42)"><rect x="-76" y="-23" width="152" height="46" rx="12" /><g class="net-icon" transform="translate(-62 -10) scale(0.84)"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 11 3.5 3.5 0 0 0 7 18z"/></g><text x="12" y="5.5">Nube</text></g><g class="net-node" transform="translate(436 122)"><rect x="-76" y="-23" width="152" height="46" rx="12" /><g class="net-icon" transform="translate(-62 -10) scale(0.84)"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.8 16a5 5 0 0 1 6.4 0M12 19.5h.01"/></g><text x="12" y="5.5">Red</text></g><g class="net-node" transform="translate(436 288)"><rect x="-76" y="-23" width="152" height="46" rx="12" /><g class="net-icon" transform="translate(-62 -10) scale(0.84)"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></g><text x="12" y="5.5">Seguridad</text></g><g class="net-node" transform="translate(260 368)"><rect x="-76" y="-23" width="152" height="46" rx="12" /><g class="net-icon" transform="translate(-62 -10) scale(0.84)"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></g><text x="12" y="5.5">Respaldos</text></g><g class="net-node" transform="translate(84 288)"><rect x="-76" y="-23" width="152" height="46" rx="12" /><g class="net-icon" transform="translate(-62 -10) scale(0.84)"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/></g><text x="12" y="5.5">Dispositivos</text></g><g class="net-node" transform="translate(84 122)"><rect x="-76" y="-23" width="152" height="46" rx="12" /><g class="net-icon" transform="translate(-62 -10) scale(0.84)"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></g><text x="12" y="5.5">Servidores</text></g></g>
+            <g class="net-hub" transform="translate(260 205)">
+              <circle class="hub-ring" r="74" />
+              <circle class="hub-core" r="70" />
+              <circle class="hub-logo-bg" cy="-16" r="25" />
+              <image href="/logo-mark.png" x="-18" y="-34" width="36" height="36" />
+              <text y="31">Su empresa</text>
+            </g>
+          </svg>
+          <div class="netmap-badge"><span class="badge-dot"></span>Conectado y protegido</div>
+        </aside>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="kpi-label">Tiempo de respuesta</span>
+            <span class="hero-stat-value">El mismo día</span>
+            <span class="hero-stat-sub">Para solicitudes de soporte activas.</span>
+          </div>
+          <div class="hero-stat">
+            <span class="kpi-label">Proyectos</span>
+            <span class="hero-stat-value">Alcance fijo</span>
+            <span class="hero-stat-sub">Entregables definidos desde el inicio.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section id="services" class="section">
+        <div class="section-heading">
+          <h2>Lo que realmente hacemos</h2>
+          <p>
+            Un conjunto enfocado de servicios de TI y desarrollo a la medida. Nada de discursos genéricos de “transformación digital”: solo lo que mantiene su empresa funcionando.
+          </p>
+          <div class="pill-row">
+            <span>Infraestructura y nube</span>
+            <span>Consultoría y seguridad</span>
+            <span>Desarrollo a la medida y automatización</span>
+          </div>
+        </div>
+
+        <div class="bento">
+          <article class="card bento-feature">
+            <svg class="bento-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>
+            <small>01 — Infraestructura y nube</small>
+            <h3>Diseñamos y construimos sistemas que no se caen</h3>
+            <p>
+              Desde una sola oficina hasta un equipo distribuido: infraestructura a la medida de cómo funciona realmente su empresa.
+            </p>
+            <ul class="bento-chips">
+              <li>Entornos en la nube, locales e híbridos</li>
+              <li>Redes, DNS y dominios</li>
+              <li>Respaldos, redundancia y continuidad</li>
+            </ul>
+            <svg class="bento-net" viewBox="0 0 320 110" aria-hidden="true">
+              <path d="M30 80 L110 30 L190 70 L270 25 M110 30 L150 95 L190 70 M190 70 L290 90 M30 80 L150 95" />
+              <circle cx="30" cy="80" r="5" /><circle cx="110" cy="30" r="6" /><circle cx="190" cy="70" r="7" class="hub" />
+              <circle cx="270" cy="25" r="5" /><circle cx="150" cy="95" r="4" /><circle cx="290" cy="90" r="4" />
+            </svg>
+          </article>
+
+          <article class="card bento-wide">
+            <svg class="bento-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+            <small>02 — Consultoría y protección</small>
+            <h3>Encuentre los puntos débiles antes de que fallen</h3>
+            <p>
+              Revisamos su configuración actual y cerramos las brechas que causan caídas, pérdida de datos o filtraciones.
+            </p>
+            <ul class="bento-chips">
+              <li>Revisiones de TI y seguridad</li>
+              <li>Protección de accesos, claves y configuraciones</li>
+              <li>Guías de acción para cuando “algo se acaba de romper”</li>
+            </ul>
+          </article>
+
+          <div class="card bento-stat">
+            <div class="metrics-band-label">Modelo de trabajo</div>
+            <div class="bento-stat-value">Infraestructura y desarrollo prácticos, no presentaciones</div>
+          </div>
+
+          <div class="card bento-stat">
+            <div class="metrics-band-label">Enfoque</div>
+            <div class="bento-stat-value">Equipos pequeños y profesionales independientes</div>
+          </div>
+
+          <article class="card bento-long">
+            <svg class="bento-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>
+            <small>03 — Desarrollo y herramientas</small>
+            <h3>Software a la medida de su forma de trabajar</h3>
+            <p>
+              Construimos lo que une todo: paneles, automatizaciones y herramientas que funcionan sobre sus sistemas y que realmente se usan.
+            </p>
+            <ul class="bento-chips">
+              <li>Paneles internos y de control</li>
+              <li>Automatización de tareas recurrentes</li>
+              <li>Integraciones con APIs, plataformas y datos</li>
+            </ul>
+          </article>
+
+          <div class="card bento-stat bento-stat-accent">
+            <div class="metrics-band-label">Resultado</div>
+            <div class="bento-stat-value">Menos caídas, menos trabajo manual</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHO WE HELP -->
+      <section id="clients" class="section">
+        <div class="section-heading">
+          <h2>Para quién es</h2>
+          <p>
+            Equipos sin un departamento de TI de tiempo completo que aun así necesitan sistemas de nivel profesional: predecibles, seguros y bajo control.
+          </p>
+        </div>
+
+        <div class="two-col">
+          <div class="list">
+            <h3>Clientes típicos</h3>
+            <ul>
+              <li>Pequeñas empresas que necesitan TI confiable sin un equipo interno.</li>
+              <li>Profesionales independientes y consultores que operan con recursos ajustados.</li>
+              <li>Startups que necesitan infraestructura que crezca con ellas.</li>
+              <li>Equipos en crecimiento que pasan de soluciones improvisadas a sistemas administrados.</li>
+            </ul>
+          </div>
+
+          <div class="panel">
+            <span class="panel-tag">Señales de que necesita GTek IT</span>
+            <h3>Diagnóstico rápido de su configuración actual</h3>
+            <div class="panel-rows">
+              <div class="panel-row">
+                <span>Confiabilidad</span>
+                <span>Los sistemas se vuelven lentos o fallan en el peor momento</span>
+              </div>
+              <div class="panel-row">
+                <span>Responsabilidad</span>
+                <span>Nadie sabe cómo está configurado todo</span>
+              </div>
+              <div class="panel-row">
+                <span>Seguridad</span>
+                <span>Contraseñas compartidas y respaldos sin probar</span>
+              </div>
+              <div class="panel-row">
+                <span>Procesos</span>
+                <span>Pasos manuales y scripts improvisados y frágiles</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY GTEK IT -->
+      <section id="edge" class="section">
+        <div class="section-heading">
+          <h2>¿Por qué GTek IT?</h2>
+          <p>
+            Porque trabajamos según cómo funciona realmente su empresa, no para venderle más herramientas.
+          </p>
+        </div>
+
+        <div class="three-col">
+          <article class="card">
+            <small>Primero lo práctico</small>
+            <h3>Sus operaciones guían el diseño</h3>
+            <p>
+              Horarios de trabajo, temporadas de mayor actividad, las herramientas que su equipo ya usa: la forma real en que usted trabaja es la base de la arquitectura.
+            </p>
+          </article>
+
+          <article class="card">
+            <small>Infraestructura y desarrollo en un solo lugar</small>
+            <h3>Un solo equipo para sistemas y software</h3>
+            <p>
+              El mismo equipo que diseña su infraestructura puede crear las herramientas que funcionan sobre ella, para que nada se pierda entre “TI” y “desarrollo”.
+            </p>
+          </article>
+
+          <article class="card">
+            <small>Alcance claro</small>
+            <h3>Trabajo definido, resultados medibles</h3>
+            <p>
+              Alcance fijo cuando es posible y, si no, hitos claros. Usted sabe en qué estamos trabajando y cómo lo vamos a medir.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact" class="section">
+        <div class="contact">
+          <div>
+            <h2>Comience con una revisión de TI gratuita de 30 minutos</h2>
+            <p>
+              Revisamos su configuración actual, sus problemas y limitaciones (infraestructura, herramientas y procesos) y le presentamos cómo sería una configuración más confiable y segura para su empresa.
+            </p>
+            <div class="contact-meta">
+              Llamada remota con pantalla compartida. Si tiene diagramas, capturas de pantalla o documentación, envíelos con anticipación.
+            </div>
+          </div>
+
+          <form class="contact-form" id="contactForm">
+            <div class="field">
+              <label for="name">Nombre</label>
+              <input id="name" type="text" name="name" placeholder="Su nombre" required />
+            </div>
+            <div class="field">
+              <label for="email">Correo electrónico</label>
+              <input id="email" type="email" name="email" placeholder="usted@empresa.com" required />
+            </div>
+            <div class="field">
+              <label for="message">Configuración y problemas</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="3"
+                placeholder="Sistemas, herramientas y lo que sigue fallando o le hace perder tiempo."
+                required
+              ></textarea>
+            </div>
+            <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <button type="submit" class="btn-primary contact-submit">
+              Enviar mensaje
+              <span>✉</span>
+            </button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+            <div class="contact-meta">
+              O escriba directamente a:
+              <a href="mailto:ops@gtekit.com">ops@gtekit.com</a>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <div>
+          © <span id="year"></span> GTek IT, operado por GTEK ASSET, INC. Todos los derechos reservados.
+        </div>
+        <div class="footer-links">
+          <a href="#top">Volver arriba</a>
+          <a href="mailto:ops@gtekit.com">Contacto</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    (function () {
+      // Web3Forms access key (public by design; messages go to the Web3Forms account inbox).
+      var ACCESS_KEY = "ec2d9a22-c373-406a-87e8-a8f26388f3e0";
+      var form = document.getElementById("contactForm");
+      var status = form.querySelector(".form-status");
+      var button = form.querySelector(".contact-submit");
+      var es = document.documentElement.lang === "es";
+      var msg = es
+        ? { sending: "Enviando…", ok: "¡Gracias! Recibimos su mensaje y le responderemos pronto.", fail: "No se pudo enviar. Escríbanos directamente a ops@gtekit.com." }
+        : { sending: "Sending…", ok: "Thanks! We got your message and will get back to you soon.", fail: "Something went wrong. Please email us directly at ops@gtekit.com." };
+
+      function mailtoFallback() {
+        var subject = (es ? "Solicitud de revisión de TI de " : "IT review request from ") + form.name.value;
+        var body = (es ? "Nombre: " : "Name: ") + form.name.value + (es ? "\nCorreo: " : "\nEmail: ") + form.email.value + "\n\n" + form.message.value;
+        window.location.href = "mailto:ops@gtekit.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+      }
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (form.botcheck.checked) return;
+        if (ACCESS_KEY.indexOf("WEB3FORMS") === 0) { mailtoFallback(); return; }
+        status.className = "form-status";
+        status.textContent = msg.sending;
+        button.disabled = true;
+        fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: ACCESS_KEY,
+            subject: "New IT review request from gtekit.com" + (es ? " (ES)" : ""),
+            from_name: "GTek IT website",
+            name: form.name.value,
+            email: form.email.value,
+            replyto: form.email.value,
+            message: form.message.value,
+            language: es ? "Spanish" : "English"
+          })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (!data.success) throw new Error(data.message || "failed");
+            status.className = "form-status ok";
+            status.textContent = msg.ok;
+            form.reset();
+          })
+          .catch(function () {
+            status.className = "form-status err";
+            status.textContent = msg.fail;
+          })
+          .then(function () { button.disabled = false; });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var header = document.querySelector("header");
+      var onScroll = function () { header.classList.toggle("scrolled", window.scrollY > 12); };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) {
+        var map = document.querySelector(".netmap-svg");
+        if (map && map.pauseAnimations) map.pauseAnimations();
+      }
+
+      if (!reduce && "IntersectionObserver" in window) {
+        var groups = [".section-heading", ".hero-map", ".hero-stats > *", ".bento > *", ".three-col > *", ".two-col > *", ".contact"];
+        var items = [];
+        groups.forEach(function (sel) {
+          document.querySelectorAll(sel).forEach(function (el, i) {
+            el.classList.add("reveal");
+            if (sel.indexOf(">") > -1) el.style.transitionDelay = Math.min(i, 5) * 70 + "ms";
+            items.push(el);
+          });
+        });
+        document.documentElement.classList.add("js-reveal");
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+        items.forEach(function (el) { io.observe(el); });
+      }
+
+      document.querySelectorAll(".card, .panel").forEach(function (el) {
+        el.addEventListener("pointermove", function (e) {
+          var r = el.getBoundingClientRect();
+          el.style.setProperty("--mx", e.clientX - r.left + "px");
+          el.style.setProperty("--my", e.clientY - r.top + "px");
+        });
+      });
+    })();
+  </script>
+  <script>
+    (function () {
+      var lang = document.documentElement.lang === "es" ? "es" : "en";
+      document.querySelectorAll(".lang-switch a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          try { localStorage.setItem("gtek-lang", a.getAttribute("hreflang")); } catch (e) {}
+        });
+      });
+      // Old ?lang= links and first-visit Spanish browsers go to the matching page.
+      var want = new URLSearchParams(location.search).get("lang");
+      if (!want) {
+        var saved = null;
+        try { saved = localStorage.getItem("gtek-lang"); } catch (e) {}
+        if (saved === "es" || saved === "en") want = saved;
+        else if (lang === "en" && (navigator.language || "").toLowerCase().indexOf("es") === 0) want = "es";
+      }
+      if (want === "es" && lang === "en") location.replace("/es/" + location.hash);
+      if (want === "en" && lang === "es") location.replace("/" + location.hash);
+    })();
+  </script>
+</body>
+</html>
