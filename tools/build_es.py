@@ -77,7 +77,7 @@ out = sub1(r'<link rel="canonical" href="[^"]*" />', '<link rel="canonical" href
 out = sub1(r'<meta property="og:url" content="[^"]*" />', '<meta property="og:url" content="' + SITE + '/es/" />', out)
 out = sub1(r'<meta property="og:title" content="[^"]*" />', '<meta property="og:title" content="' + html.escape(es["title"]) + '" />', out)
 out = sub1(r'<meta property="og:description" content="[^"]*" />', '<meta property="og:description" content="' + html.escape(es["og_description"]) + '" />', out)
-out = sub1(r'<meta property="og:image" content="[^"]*" />', '<meta property="og:image" content="' + SITE + '/og-image-es-v2.jpg" />', out)
+out = sub1(r'<meta property="og:image" content="[^"]*" />', '<meta property="og:image" content="' + SITE + '/og-image-es-v3.jpg" />', out)
 out = sub1(r'<meta property="og:image:alt" content="[^"]*" />', '<meta property="og:image:alt" content="' + html.escape(es["og_image_alt"]) + '" />', out)
 out = sub1(r'<meta property="og:locale" content="en_US" />\s*<meta property="og:locale:alternate" content="es_US" />',
            '<meta property="og:locale" content="es_US" />\n  <meta property="og:locale:alternate" content="en_US" />', out)

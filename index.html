@@ -1765,7 +1765,7 @@
         : { sending: "Sending…", ok: "Thanks! We got your message and will get back to you soon.", fail: "Something went wrong. Please email us directly at ops@gtekit.com." };
 
       function mailtoFallback() {
-        var subject = (es ? "Solicitud de revisión de TI de " : "IT review request from ") + form.name.value;
+        var subject = (es ? "Solicitud de revisión de IT de " : "IT review request from ") + form.name.value;
         var body = (es ? "Nombre: " : "Name: ") + form.name.value + (es ? "\nCorreo: " : "\nEmail: ") + form.email.value + "\n\n" + form.message.value;
         window.location.href = "mailto:ops@gtekit.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       }
@@ -1855,16 +1855,20 @@
           try { localStorage.setItem("gtek-lang", a.getAttribute("hreflang")); } catch (e) {}
         });
       });
-      // Old ?lang= links and first-visit Spanish browsers go to the matching page.
-      var want = new URLSearchParams(location.search).get("lang");
-      if (!want) {
-        var saved = null;
-        try { saved = localStorage.getItem("gtek-lang"); } catch (e) {}
-        if (saved === "es" || saved === "en") want = saved;
-        else if (lang === "en" && (navigator.language || "").toLowerCase().indexOf("es") === 0) want = "es";
+      // A direct visit to /es/ always shows Spanish (and becomes the remembered choice).
+      // On the English page: ?lang=es, a remembered Spanish choice, or a first visit
+      // from a Spanish-language browser goes to /es/.
+      var param = new URLSearchParams(location.search).get("lang");
+      var saved = null;
+      try { saved = localStorage.getItem("gtek-lang"); } catch (e) {}
+      if (lang === "es") {
+        if (param === "en") { location.replace("/" + location.hash); return; }
+        try { localStorage.setItem("gtek-lang", "es"); } catch (e) {}
+        return;
       }
-      if (want === "es" && lang === "en") location.replace("/es/" + location.hash);
-      if (want === "en" && lang === "es") location.replace("/" + location.hash);
+      var want = param || saved;
+      if (!want && (navigator.language || "").toLowerCase().indexOf("es") === 0) want = "es";
+      if (want === "es") location.replace("/es/" + location.hash);
     })();
   </script>
 </body>
