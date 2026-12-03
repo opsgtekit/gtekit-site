@@ -6,9 +6,6 @@
     "Why GTek IT": "Por qué GTek IT",
     "Contact": "Contacto",
     "IT services, consulting & dev": "Servicios de TI, consultoría y desarrollo",
-    "Technology and software for businesses that": "Tecnología y software para empresas que",
-    "can’t afford downtime.": "no pueden darse el lujo de detenerse.",
-    "Infrastructure, security and custom software, handled for you.": "Infraestructura, seguridad y software a la medida, gestionados por nosotros.",
     "A free 30-minute remote call to review your setup, no obligation.": "Una llamada remota gratuita de 30 minutos para revisar su configuración, sin compromiso.",
     "small businesses, independent professionals & startups": "pequeñas empresas, profesionales independientes y startups",
     "GTek IT designs, secures, and supports the systems your business runs on: cloud and networks, security, and custom tools that keep working when you need them most.": "GTek IT diseña, protege y da soporte a los sistemas con los que funciona su empresa: nube y redes, seguridad y herramientas a la medida que siguen funcionando cuando más las necesita.",
@@ -112,7 +109,10 @@
     "Your business": "Su empresa",
     "Start with a free 30-minute IT review": "Comience con una revisión de TI gratuita de 30 minutos",
     "Send message": "Enviar mensaje",
-    "Contact Us": "Contáctenos"
+    "Contact Us": "Contáctenos",
+    "Reliable IT for Businesses That Can’t Afford Downtime.": "TI confiable para empresas que no pueden darse el lujo de detenerse.",
+    "Your IT Team, On Demand.": "Su equipo de TI, a su disposición.",
+    "A full IT team whenever you need it: infrastructure, security and custom software.": "Un equipo de TI completo cuando lo necesite: infraestructura, seguridad y software a la medida."
   },
   "placeholders": {
     "Your name": "Su nombre",
