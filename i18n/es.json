@@ -5,7 +5,6 @@
     "Who we help": "A quién ayudamos",
     "Why GTek IT": "Por qué GTek IT",
     "Contact": "Contacto",
-    "Contact us": "Contáctenos",
     "IT services, consulting & dev": "Servicios de TI, consultoría y desarrollo",
     "Technology and software for businesses that": "Tecnología y software para empresas que",
     "can’t afford downtime.": "no pueden darse el lujo de detenerse.",
@@ -112,7 +111,8 @@
     "Devices": "Dispositivos",
     "Your business": "Su empresa",
     "Start with a free 30-minute IT review": "Comience con una revisión de TI gratuita de 30 minutos",
-    "Send message": "Enviar mensaje"
+    "Send message": "Enviar mensaje",
+    "Contact Us": "Contáctenos"
   },
   "placeholders": {
     "Your name": "Su nombre",
