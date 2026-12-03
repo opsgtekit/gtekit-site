@@ -978,27 +978,72 @@
 
     .bento-net {
       margin-top: auto;
-      padding-top: 1rem;
+      padding-top: 1.2rem;
       width: 100%;
-      max-width: 380px;
-      align-self: flex-end;
-      opacity: 0.85;
+      max-width: 460px;
+      align-self: center;
+      overflow: visible;
     }
 
-    .bento-net path {
+    .bento-net .bn-link {
       fill: none;
-      stroke: rgba(var(--accent-rgb), 0.35);
-      stroke-width: 1.5;
+      stroke-width: 1.6;
+      stroke-opacity: 0.45;
     }
 
-    .bento-net circle {
-      fill: #0b0f1c;
-      stroke: var(--accent);
+    .bento-net .bn-dot {
+      fill: #110f24;
+      stroke: var(--node);
+      stroke-width: 1.5;
+      filter: drop-shadow(0 0 8px color-mix(in srgb, var(--node) 45%, transparent));
+    }
+
+    .bento-net .bn-hub .bn-dot {
+      fill: color-mix(in srgb, var(--node) 18%, #110f24);
       stroke-width: 2;
     }
 
-    .bento-net circle.hub {
-      fill: var(--accent);
+    .bento-net .bn-ring {
+      fill: none;
+      stroke-width: 1.5;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bn-pulse 2.6s ease-out infinite;
+    }
+
+    @keyframes bn-pulse {
+      0% { transform: scale(0.9); opacity: 0.9; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+
+    .bento-net .bn-icon path,
+    .bento-net .bn-icon rect,
+    .bento-net .bn-icon ellipse {
+      fill: none;
+      stroke: var(--node);
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .bento-net .bn-label {
+      fill: #e4e8f5;
+      font-size: 13px;
+      font-weight: 600;
+      text-anchor: middle;
+    }
+
+    @media (max-width: 520px) {
+      .bento-net .bn-label {
+        font-size: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bento-net .bn-packet,
+      .bento-net .bn-ring {
+        display: none;
+      }
     }
 
     .bento-stat {
@@ -1584,7 +1629,7 @@
       <!-- SERVICES -->
       <section id="services" class="section">
         <div class="section-heading">
-          <h2>What we actually do</h2>
+          <h2>What We Actually Do</h2>
           <p>
             A focused set of IT services and custom development. No generic
             “digital transformation” fluff — just the pieces that keep your
@@ -1601,7 +1646,7 @@
           <article class="card bento-feature">
             <svg class="bento-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg>
             <small>01 — Infrastructure &amp; Cloud</small>
-            <h3>Design &amp; build systems that stay up</h3>
+            <h3>Design &amp; Build Systems That Stay Up</h3>
             <p>
               From a single office to a distributed team: infrastructure sized
               to how your business actually works.
@@ -1611,17 +1656,18 @@
               <li>Networks, DNS, and domains</li>
               <li>Backups, redundancy, and failover</li>
             </ul>
-            <svg class="bento-net" viewBox="0 0 320 110" aria-hidden="true">
-              <path d="M30 80 L110 30 L190 70 L270 25 M110 30 L150 95 L190 70 M190 70 L290 90 M30 80 L150 95" />
-              <circle cx="30" cy="80" r="5" /><circle cx="110" cy="30" r="6" /><circle cx="190" cy="70" r="7" class="hub" />
-              <circle cx="270" cy="25" r="5" /><circle cx="150" cy="95" r="4" /><circle cx="290" cy="90" r="4" />
+            <svg class="bento-net" viewBox="0 0 420 200" role="img" aria-label="Office and remote endpoint connected through a firewall to cloud and backups">
+              <defs><filter id="bnglow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="g-bn-office-firewall" gradientUnits="userSpaceOnUse" x1="58" y1="52" x2="210" y2="100"><stop offset="0" stop-color="#a99eff"/><stop offset="1" stop-color="#4ade80"/></linearGradient><path id="bn-office-firewall" d="M58,52 L210,100" /><linearGradient id="g-bn-remote-firewall" gradientUnits="userSpaceOnUse" x1="58" y1="150" x2="210" y2="100"><stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#4ade80"/></linearGradient><path id="bn-remote-firewall" d="M58,150 L210,100" /><linearGradient id="g-bn-firewall-cloud" gradientUnits="userSpaceOnUse" x1="210" y1="100" x2="362" y2="52"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#4fc3ff"/></linearGradient><path id="bn-firewall-cloud" d="M210,100 L362,52" /><linearGradient id="g-bn-firewall-backups" gradientUnits="userSpaceOnUse" x1="210" y1="100" x2="362" y2="150"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#fbbf24"/></linearGradient><path id="bn-firewall-backups" d="M210,100 L362,150" /></defs>
+              <g><use href="#bn-office-firewall" class="bn-link" stroke="url(#g-bn-office-firewall)" /><use href="#bn-remote-firewall" class="bn-link" stroke="url(#g-bn-remote-firewall)" /><use href="#bn-firewall-cloud" class="bn-link" stroke="url(#g-bn-firewall-cloud)" /><use href="#bn-firewall-backups" class="bn-link" stroke="url(#g-bn-firewall-backups)" /></g>
+              <g filter="url(#bnglow)"><circle class="bn-packet" r="3" fill="#4ade80"><animateMotion dur="2.60s" begin="-0.00s" repeatCount="indefinite"><mpath href="#bn-office-firewall" /></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.60s" begin="-0.00s" repeatCount="indefinite" /></circle><circle class="bn-packet" r="3" fill="#4ade80"><animateMotion dur="2.60s" begin="-1.30s" repeatCount="indefinite"><mpath href="#bn-office-firewall" /></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.60s" begin="-1.30s" repeatCount="indefinite" /></circle><circle class="bn-packet" r="3" fill="#4ade80"><animateMotion dur="2.90s" begin="-0.20s" repeatCount="indefinite"><mpath href="#bn-remote-firewall" /></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.90s" begin="-0.20s" repeatCount="indefinite" /></circle><circle class="bn-packet" r="3" fill="#4ade80"><animateMotion dur="2.90s" begin="-1.65s" repeatCount="indefinite"><mpath href="#bn-remote-firewall" /></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="2.90s" begin="-1.65s" repeatCount="indefinite" /></circle><circle class="bn-packet" r="3" fill="#4fc3ff"><animateMotion dur="3.20s" begin="-0.40s" repeatCount="indefinite"><mpath href="#bn-firewall-cloud" /></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="3.20s" begin="-0.40s" repeatCount="indefinite" /></circle><circle class="bn-packet" r="3" fill="#4fc3ff"><animateMotion dur="3.20s" begin="-2.00s" repeatCount="indefinite"><mpath href="#bn-firewall-cloud" /></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="3.20s" begin="-2.00s" repeatCount="indefinite" /></circle><circle class="bn-packet" r="3" fill="#fbbf24"><animateMotion dur="3.50s" begin="-0.60s" repeatCount="indefinite"><mpath href="#bn-firewall-backups" /></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="3.50s" begin="-0.60s" repeatCount="indefinite" /></circle><circle class="bn-packet" r="3" fill="#fbbf24"><animateMotion dur="3.50s" begin="-2.35s" repeatCount="indefinite"><mpath href="#bn-firewall-backups" /></animateMotion><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.15;0.85;1" dur="3.50s" begin="-2.35s" repeatCount="indefinite" /></circle></g>
+              <g class="bn-node" style="--node:#a99eff" transform="translate(58 52)"><circle class="bn-dot" r="20" /><g class="bn-icon" transform="translate(-9.6 -9.6) scale(0.8)"><path d="M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16M15 9h4a1 1 0 0 1 1 1v11M2 21h20M8 8h3M8 12h3M8 16h3"/></g><text class="bn-label" y="37">Office</text></g><g class="bn-node" style="--node:#f472b6" transform="translate(58 150)"><circle class="bn-dot" r="20" /><g class="bn-icon" transform="translate(-9.6 -9.6) scale(0.8)"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 19h18"/></g><text class="bn-label" y="37">Remote Endpoint</text></g><g class="bn-node bn-hub" style="--node:#4ade80" transform="translate(210 100)"><circle class="bn-ring" r="30" stroke="#4ade80" /><circle class="bn-dot" r="26" /><g class="bn-icon" transform="translate(-11.4 -11.4) scale(0.95)"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></g><text class="bn-label" y="43">Firewall</text></g><g class="bn-node" style="--node:#4fc3ff" transform="translate(362 52)"><circle class="bn-dot" r="20" /><g class="bn-icon" transform="translate(-9.6 -9.6) scale(0.8)"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.1 11 3.5 3.5 0 0 0 7 18z"/></g><text class="bn-label" y="37">Cloud</text></g><g class="bn-node" style="--node:#fbbf24" transform="translate(362 150)"><circle class="bn-dot" r="20" /><g class="bn-icon" transform="translate(-9.6 -9.6) scale(0.8)"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></g><text class="bn-label" y="37">Backups</text></g>
             </svg>
           </article>
 
           <article class="card bento-wide">
             <svg class="bento-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
             <small>02 — Consulting &amp; Hardening</small>
-            <h3>Find the weak links before they break</h3>
+            <h3>Find the Weak Links Before They Break</h3>
             <p>
               Review your current setup and lock down the gaps that lead to
               outages, data loss, or breaches.
@@ -1646,7 +1692,7 @@
           <article class="card bento-long">
             <svg class="bento-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg>
             <small>03 — Development &amp; Tools</small>
-            <h3>Custom software that matches your workflow</h3>
+            <h3>Custom Software That Matches Your Workflow</h3>
             <p>
               Build the glue: dashboards, automations, and tools that sit on top
               of your systems and actually get used.
@@ -1668,7 +1714,7 @@
       <!-- WHO WE HELP -->
       <section id="clients" class="section">
         <div class="section-heading">
-          <h2>Who this is for</h2>
+          <h2>Who This Is For</h2>
           <p>
             Teams without a full-time IT department that still need
             professional-grade systems: predictable, secure, and under control.
@@ -1677,7 +1723,7 @@
 
         <div class="two-col">
           <div class="list">
-            <h3>Typical clients</h3>
+            <h3>Typical Clients</h3>
             <ul>
               <li>Small businesses that need reliable IT without an in-house team.</li>
               <li>Independent professionals and consultants running lean.</li>
@@ -1688,7 +1734,7 @@
 
           <div class="panel">
             <span class="panel-tag">Signals you need GTek IT</span>
-            <h3>Reality check on your current setup</h3>
+            <h3>Reality Check on Your Current Setup</h3>
             <div class="panel-rows">
               <div class="panel-row">
                 <span>Reliability</span>
@@ -1724,7 +1770,7 @@
         <div class="three-col">
           <article class="card">
             <small>Practical first</small>
-            <h3>Your operations drive the design</h3>
+            <h3>Your Operations Drive the Design</h3>
             <p>
               Business hours, peak periods, the tools your team already uses —
               the real world of how you work is the input to the architecture.
@@ -1733,7 +1779,7 @@
 
           <article class="card">
             <small>Infra + dev under one roof</small>
-            <h3>One place for systems and software</h3>
+            <h3>One Place for Systems and Software</h3>
             <p>
               The same team that designs your infrastructure can ship the tools
               on top of it, so nothing gets lost between “IT” and “dev.”
@@ -1742,7 +1788,7 @@
 
           <article class="card">
             <small>Clear scope</small>
-            <h3>Defined work, measurable outcomes</h3>
+            <h3>Defined Work, Measurable Outcomes</h3>
             <p>
               Fixed scopes where possible, clear milestones otherwise. You know
               what we’re touching and how we’ll measure it.
@@ -1755,7 +1801,7 @@
       <section id="contact" class="section">
         <div class="contact">
           <div>
-            <h2>Start with a free 30-minute IT review</h2>
+            <h2>Start With a Free 30-Minute IT Review</h2>
             <p>
               We walk through your current setup, pain points, and constraints —
               infrastructure, tools, and workflows — and outline what a more

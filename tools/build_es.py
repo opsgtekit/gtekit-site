@@ -82,6 +82,7 @@ out = sub1(r'<meta property="og:image:alt" content="[^"]*" />', '<meta property=
 out = sub1(r'<meta property="og:locale" content="en_US" />\s*<meta property="og:locale:alternate" content="es_US" />',
            '<meta property="og:locale" content="es_US" />\n  <meta property="og:locale:alternate" content="en_US" />', out)
 out = sub1(r'aria-label="Network of cloud[^"]*"', 'aria-label="' + html.escape(es["map_label"]) + '"', out)
+out = sub1(r'aria-label="Office and remote endpoint[^"]*"', 'aria-label="' + html.escape(es["bento_net_label"]) + '"', out)
 out = sub1(r'<a href="/" hreflang="en" lang="en" aria-current="page">EN</a>\s*<a href="/es/" hreflang="es" lang="es">ES</a>',
            '<a href="/" hreflang="en" lang="en">EN</a>\n          <a href="/es/" hreflang="es" lang="es" aria-current="page">ES</a>', out)
 
